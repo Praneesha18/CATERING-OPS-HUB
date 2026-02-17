@@ -10,9 +10,9 @@ export default function Kitchen() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
             <ChefHat className="h-8 w-8 text-primary" /> Kitchen Display System
           </h1>
           <p className="text-muted-foreground mt-1">Live view of upcoming food preparation tasks.</p>

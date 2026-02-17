@@ -16,10 +16,10 @@ export default function Payments() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Payments Ledger</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Payments Ledger</h1>
           <p className="text-muted-foreground mt-1">Track all incoming payments and generate invoices.</p>
         </div>
-        <Button variant="outline">
+        <Button variant="outline" className="w-full sm:w-auto">
           <Download className="mr-2 h-4 w-4" />
           Export Report
         </Button>
@@ -27,9 +27,9 @@ export default function Payments() {
 
       <Card>
         <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <CardTitle className="text-lg font-medium">Transaction History</CardTitle>
-            <div className="relative w-64">
+            <div className="relative w-full md:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
@@ -40,7 +40,8 @@ export default function Payments() {
           </div>
         </CardHeader>
         <CardContent>
-          <Table>
+          <div className="overflow-x-auto">
+            <Table className="min-w-[860px]">
             <TableHeader>
               <TableRow>
                 <TableHead>Transaction ID</TableHead>
@@ -82,7 +83,8 @@ export default function Payments() {
                 </TableRow>
               ))}
             </TableBody>
-          </Table>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

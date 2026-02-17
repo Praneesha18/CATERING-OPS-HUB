@@ -54,21 +54,21 @@ function StatusBadge({ status }: { status: string }) {
 
 export default function Dashboard() {
   return (
-    <div className="space-y-8">
-      <div className="flex items-center justify-between">
+    <div className="space-y-6 md:space-y-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Dashboard</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Dashboard</h1>
           <p className="text-muted-foreground mt-1">Welcome back, John. Here's what's happening today.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
           <Link href="/quotes">
-            <Button variant="outline">
+            <Button variant="outline" className="w-full sm:w-auto">
               <FileText className="mr-2 h-4 w-4" />
               New Quote
             </Button>
           </Link>
           <Link href="/orders/new">
-            <Button>
+            <Button className="w-full sm:w-auto">
               <Plus className="mr-2 h-4 w-4" />
               New Order
             </Button>
@@ -99,7 +99,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-7">
-        <Card className="col-span-4">
+        <Card className="md:col-span-4">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
               <CardTitle>Recent Orders</CardTitle>
@@ -116,7 +116,7 @@ export default function Dashboard() {
           <CardContent>
             <div className="space-y-4">
               {mockOrders.slice(0, 4).map((order) => (
-                <div key={order.id} className="flex items-center justify-between border-b last:border-0 pb-4 last:pb-0">
+                <div key={order.id} className="flex flex-col gap-3 border-b pb-4 last:border-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-4">
                     <div className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground font-bold text-xs">
                       {order.customerName.substring(0, 2).toUpperCase()}
@@ -130,9 +130,9 @@ export default function Dashboard() {
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center justify-between gap-3 sm:justify-end sm:gap-4">
                     <StatusBadge status={order.status} />
-                    <div className="text-sm font-medium w-24 text-right">
+                    <div className="w-24 text-right text-sm font-medium">
                       ₹{order.totalAmount.toLocaleString()}
                     </div>
                     <Link href={`/orders/${order.id}`}>
@@ -147,7 +147,7 @@ export default function Dashboard() {
           </CardContent>
         </Card>
         
-        <div className="col-span-3 space-y-4">
+        <div className="space-y-4 md:col-span-3">
           <Card>
             <CardHeader>
               <CardTitle>Weekly Revenue</CardTitle>

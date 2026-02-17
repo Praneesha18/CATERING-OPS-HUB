@@ -39,16 +39,16 @@ export default function Orders() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-primary">Catering Orders</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">Catering Orders</h1>
           <p className="text-muted-foreground mt-1">Satvik Seva Management for ISKCON.</p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <Button variant="outline" className="w-full sm:w-auto">
             <Download className="mr-2 h-4 w-4" />
             Report
           </Button>
           <Link href="/orders/new">
-            <Button>
+            <Button className="w-full sm:w-auto">
               <Plus className="mr-2 h-4 w-4" />
               New Seva Order
             </Button>
@@ -58,8 +58,8 @@ export default function Orders() {
 
       <Card>
         <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
-            <Tabs defaultValue="all" className="w-[400px]">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <Tabs defaultValue="all" className="w-full md:w-[400px]">
               <TabsList>
                 <TabsTrigger value="all">All</TabsTrigger>
                 <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
@@ -67,7 +67,7 @@ export default function Orders() {
               </TabsList>
             </Tabs>
             <div className="flex items-center gap-2">
-              <div className="relative w-64">
+              <div className="relative w-full md:w-64">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="search"
@@ -81,8 +81,8 @@ export default function Orders() {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md border">
-            <Table>
+          <div className="overflow-x-auto rounded-md border">
+            <Table className="min-w-[760px]">
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-[100px]">Order ID</TableHead>

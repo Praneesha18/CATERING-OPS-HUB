@@ -36,7 +36,7 @@ export default function MenuPage() {
     <div className="space-y-6">
        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Menu Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Menu Management</h1>
           <p className="text-muted-foreground mt-1">Manage dishes, pricing, and categories.</p>
         </div>
         
@@ -89,14 +89,16 @@ export default function MenuPage() {
       </div>
 
       <Tabs defaultValue={categories[0]} className="space-y-4">
-        <div className="flex items-center justify-between overflow-x-auto pb-2">
-          <TabsList>
+        <div className="flex flex-col gap-3 pb-2 md:flex-row md:items-center md:justify-between">
+          <div className="overflow-x-auto">
+            <TabsList className="w-max">
             {categories.map(cat => (
               <TabsTrigger key={cat} value={cat}>{cat}</TabsTrigger>
             ))}
-          </TabsList>
+            </TabsList>
+          </div>
           
-          <div className="relative w-64 hidden md:block">
+          <div className="relative w-full md:w-64">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"

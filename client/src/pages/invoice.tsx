@@ -16,25 +16,25 @@ export default function InvoicePage() {
   const sgst = gst / 2;
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto py-8">
-      <div className="flex items-center justify-between no-print">
+    <div className="mx-auto max-w-4xl space-y-6 py-4 sm:py-8">
+      <div className="no-print flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-2xl font-bold">Tax Invoice</h1>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => window.print()}>
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+          <Button variant="outline" onClick={() => window.print()} className="w-full sm:w-auto">
             <Printer className="h-4 w-4 mr-2" /> Print
           </Button>
-          <Button>
+          <Button className="w-full sm:w-auto">
             <Download className="h-4 w-4 mr-2" /> Download PDF
           </Button>
         </div>
       </div>
 
       <Card className="print:shadow-none print:border-none">
-        <CardContent className="p-12 space-y-8">
+        <CardContent className="space-y-8 p-4 sm:p-8 md:p-12">
           {/* Header */}
-          <div className="flex justify-between items-start">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 font-bold text-2xl text-primary">
+              <div className="flex items-center gap-2 text-xl font-bold text-primary sm:text-2xl">
                 <div className="h-10 w-10 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold">I</div>
                 <span>ISKCON Catering Services</span>
               </div>
@@ -43,7 +43,7 @@ export default function InvoicePage() {
               </p>
               <p className="text-sm font-semibold">GSTIN: 07AAATI1234A1Z1</p>
             </div>
-            <div className="text-right space-y-1">
+            <div className="space-y-1 text-left sm:text-right">
               <h2 className="text-3xl font-light uppercase tracking-widest text-muted-foreground">Invoice</h2>
               <p className="font-mono text-sm">#{order.id.replace('ORD-', 'INV-')}</p>
               <p className="text-sm text-muted-foreground">Date: {new Date().toLocaleDateString('en-IN')}</p>
@@ -53,14 +53,14 @@ export default function InvoicePage() {
           <Separator />
 
           {/* Billing Info */}
-          <div className="grid grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
             <div className="space-y-2">
               <h3 className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Bill To:</h3>
               <p className="font-bold">{order.customerName}</p>
               <p className="text-sm text-muted-foreground whitespace-pre-wrap">{order.venue}</p>
               {order.gstNumber && <p className="text-sm font-semibold">GSTIN: {order.gstNumber}</p>}
             </div>
-            <div className="text-right space-y-2">
+            <div className="space-y-2 text-left sm:text-right">
               <h3 className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Event Details:</h3>
               <p className="text-sm">Date: <span className="font-medium">{order.eventDate}</span></p>
               <p className="text-sm">Headcount: <span className="font-medium">{order.headcount} Pax</span></p>
@@ -69,8 +69,8 @@ export default function InvoicePage() {
           </div>
 
           {/* Table */}
-          <div className="rounded-md border">
-            <Table>
+          <div className="overflow-x-auto rounded-md border">
+            <Table className="min-w-[620px]">
               <TableHeader className="bg-slate-50">
                 <TableRow>
                   <TableHead>Description</TableHead>
@@ -93,8 +93,8 @@ export default function InvoicePage() {
           </div>
 
           {/* Totals */}
-          <div className="flex justify-end">
-            <div className="w-64 space-y-2">
+          <div className="flex justify-start sm:justify-end">
+            <div className="w-full space-y-2 sm:w-64">
               <div className="flex justify-between text-sm">
                 <span>Subtotal</span>
                 <span>₹{subtotal.toFixed(2)}</span>
@@ -120,7 +120,7 @@ export default function InvoicePage() {
           </div>
 
           {/* Footer/Payment */}
-          <div className="grid grid-cols-2 gap-8 pt-12">
+          <div className="grid grid-cols-1 gap-8 pt-8 sm:grid-cols-2 sm:pt-12">
             <div className="space-y-4">
               <h3 className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Payment Status:</h3>
               <div className="flex items-center gap-2 text-green-600">
@@ -131,7 +131,7 @@ export default function InvoicePage() {
                 Reminders sent via Gupshup WhatsApp API
               </p>
             </div>
-            <div className="flex flex-col items-end gap-2 text-right">
+            <div className="flex flex-col items-start gap-2 text-left sm:items-end sm:text-right">
               <QrCode className="h-24 w-24 text-slate-300" />
               <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Scan to Pay via Razorpay</p>
             </div>

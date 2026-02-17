@@ -124,16 +124,16 @@ export default function OrderDetails({ params }: { params?: { id?: string } }) {
 
   return (
     <div className="space-y-6 pb-10">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{isEditMode ? "Edit Order" : "New Order"}</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{isEditMode ? "Edit Order" : "New Order"}</h1>
           <p className="text-muted-foreground mt-1">
             {isEditMode ? `Managing Order #${params?.id}` : "Create a new catering order"}
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" onClick={() => setLocation("/orders")}>Cancel</Button>
-          <Button onClick={form.handleSubmit(onSubmit)}>Save Order</Button>
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <Button variant="outline" className="w-full sm:w-auto" onClick={() => setLocation("/orders")}>Cancel</Button>
+          <Button className="w-full sm:w-auto" onClick={form.handleSubmit(onSubmit)}>Save Order</Button>
         </div>
       </div>
 
@@ -267,7 +267,7 @@ export default function OrderDetails({ params }: { params?: { id?: string } }) {
                     )}
                   />
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                      <FormField
                       control={form.control}
                       name="eventTime"
@@ -338,7 +338,7 @@ export default function OrderDetails({ params }: { params?: { id?: string } }) {
                         control={form.control}
                         name={`items.${index}.quantity`}
                         render={({ field }) => (
-                          <FormItem className="w-24">
+                          <FormItem className="w-full sm:w-24">
                             <FormLabel className={index !== 0 ? "sr-only" : ""}>Qty</FormLabel>
                             <FormControl>
                               <Input type="number" {...field} />
@@ -358,16 +358,16 @@ export default function OrderDetails({ params }: { params?: { id?: string } }) {
                     </div>
                   ))}
                   
-                  <div className="flex justify-end pt-4 space-y-1 flex-col items-end border-t mt-4">
-                    <div className="flex justify-between w-48 text-sm">
+                  <div className="mt-4 flex flex-col items-end justify-end space-y-1 border-t pt-4">
+                    <div className="flex w-full justify-between text-sm sm:w-48">
                       <span className="text-muted-foreground">Subtotal:</span>
                       <span>₹{subtotal.toLocaleString()}</span>
                     </div>
-                    <div className="flex justify-between w-48 text-sm">
+                    <div className="flex w-full justify-between text-sm sm:w-48">
                       <span className="text-muted-foreground">GST (5%):</span>
                       <span>₹{tax.toLocaleString()}</span>
                     </div>
-                    <div className="flex justify-between w-48 font-bold text-lg mt-2">
+                    <div className="mt-2 flex w-full justify-between text-lg font-bold sm:w-48">
                       <span>Total:</span>
                       <span className="text-primary">₹{total.toLocaleString()}</span>
                     </div>

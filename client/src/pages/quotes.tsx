@@ -17,10 +17,10 @@ export default function Quotes() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Quotes</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Quotes</h1>
           <p className="text-muted-foreground mt-1">Create and manage estimates for potential events.</p>
         </div>
-        <Button>
+        <Button className="w-full sm:w-auto">
           <Plus className="mr-2 h-4 w-4" />
           Create Quote
         </Button>
@@ -28,9 +28,9 @@ export default function Quotes() {
 
       <Card>
         <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <CardTitle className="text-lg font-medium">Recent Quotes</CardTitle>
-            <div className="relative w-64">
+            <div className="relative w-full md:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
@@ -41,7 +41,8 @@ export default function Quotes() {
           </div>
         </CardHeader>
         <CardContent>
-          <Table>
+          <div className="overflow-x-auto">
+            <Table className="min-w-[820px]">
             <TableHeader>
               <TableRow>
                 <TableHead>Quote ID</TableHead>
@@ -90,7 +91,8 @@ export default function Quotes() {
                 </TableRow>
               ))}
             </TableBody>
-          </Table>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

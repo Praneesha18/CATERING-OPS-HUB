@@ -19,19 +19,19 @@ export default function CalendarPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Events Calendar</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Events Calendar</h1>
           <p className="text-muted-foreground mt-1">Schedule and manage upcoming catering events.</p>
         </div>
-        <div className="flex items-center gap-2">
-           <Button variant="outline">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="outline" className="flex-1 sm:flex-none">
             <Filter className="mr-2 h-4 w-4" />
             Filter by Dept
           </Button>
-          <Button variant="outline">Month View</Button>
-          <Button variant="outline">Week View</Button>
-          <Button>Today</Button>
+          <Button variant="outline" className="flex-1 sm:flex-none">Month View</Button>
+          <Button variant="outline" className="flex-1 sm:flex-none">Week View</Button>
+          <Button className="flex-1 sm:flex-none">Today</Button>
         </div>
       </div>
 
@@ -68,7 +68,7 @@ export default function CalendarPage() {
           </CardContent>
         </Card>
 
-        <Card className="md:col-span-8 lg:col-span-9 h-[600px] flex flex-col">
+        <Card className="md:col-span-8 lg:col-span-9 md:h-[600px] flex flex-col">
           <CardHeader className="flex flex-row items-center justify-between border-b py-4">
             <div className="flex items-center gap-2">
               <CardTitle>
